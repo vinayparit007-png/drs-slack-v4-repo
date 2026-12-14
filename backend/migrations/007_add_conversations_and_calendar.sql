@@ -9,7 +9,7 @@
 -- --- AI copilot conversation history -----------------------------------
 -- Owned entirely by the backend (4000) — ai-service (4100) never writes
 -- here. The backend persists each user/assistant turn after calling
--- ai-service's POST /chat for the reply; see routes/conversations.js.
+-- ai-service's POST /chat for the reply; see routes/conversations.ts.
 CREATE TABLE IF NOT EXISTS conversations (
   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   doctor_id   INTEGER NOT NULL REFERENCES doctors(id) ON DELETE CASCADE,

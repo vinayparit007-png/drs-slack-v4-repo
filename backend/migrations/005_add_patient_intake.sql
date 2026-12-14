@@ -9,9 +9,9 @@
 --      the `drugs` table, never written here)
 --   -> doctor reviews and accepts/rejects each candidate
 --   -> accepted rows are marked confirmed=true in allergy_expanded_drugs
---   -> /check-order (ai-service/src/check-order.js) reads the CONFIRMED rows
+--   -> /check-order (ai-service/src/check-order.ts) reads the CONFIRMED rows
 --      as additional data, alongside the existing `allergies` table. The
---      family-matching algorithm in check-order.js is untouched by this
+--      family-matching algorithm in check-order.ts is untouched by this
 --      migration — only the data available to it grows.
 --
 -- Run with: psql $DATABASE_URL -f backend/migrations/005_add_patient_intake.sql
@@ -20,7 +20,7 @@
 
 -- --- Extend patients for the new intake form -------------------------------
 -- age/gender/admitted_on/external_id stay NOT NULL and are populated by the
--- backend from dob/sex/mrn at intake time (see routes/intake.js), so every
+-- backend from dob/sex/mrn at intake time (see routes/intake.ts), so every
 -- existing page that reads those columns keeps working unmodified.
 CREATE SEQUENCE IF NOT EXISTS patients_mrn_seq;
 
@@ -39,7 +39,7 @@ ALTER TABLE patients ADD COLUMN IF NOT EXISTS intake_status TEXT NOT NULL DEFAUL
 -- A small, structured drug->class table the LLM must SELECT from — it never
 -- free-generates a drug name. Populated by backend/drug_class_seed.sql
 -- (derived from the same curated families already reviewed in
--- ai-service/src/drug-rules.js, so there's one reviewed source of truth for
+-- ai-service/src/drug-rules.ts, so there's one reviewed source of truth for
 -- which drugs belong to which family).
 CREATE TABLE IF NOT EXISTS drugs (
   id          SERIAL PRIMARY KEY,
@@ -133,7 +133,7 @@ CREATE TABLE IF NOT EXISTS documents (
 CREATE INDEX IF NOT EXISTS idx_documents_patient ON documents(patient_id);
 
 -- --- Read-only role for the AI service --------------------------------------
--- The AI service (ai-service/src/db.js) connects as this role to read the
+-- The AI service (ai-service/src/db.ts) connects as this role to read the
 -- `drugs` grounding table. It has no INSERT/UPDATE/DELETE grant on anything,
 -- enforcing "AI service never writes" at the database level, not just in
 -- application code.
