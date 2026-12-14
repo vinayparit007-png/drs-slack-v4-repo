@@ -93,7 +93,7 @@ CREATE TABLE treatments (
   created_by          INTEGER NOT NULL REFERENCES doctors(id),
   created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  -- Cross-department conflict detection (see check-treatment-conflict.js)
+  -- Cross-department conflict detection (see check-treatment-conflict.ts)
   conflict_severity   TEXT,               -- null | low | medium | high | critical
   conflict_details    JSONB,              -- [{type, severity, message, source}, ...]
   override_reason     TEXT,               -- doctor's mandatory note when overriding a flagged conflict

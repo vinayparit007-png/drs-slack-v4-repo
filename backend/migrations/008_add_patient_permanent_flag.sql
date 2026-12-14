@@ -2,10 +2,10 @@
 -- freely but never deleted, regardless of role (including admin).
 --
 -- Patients created through the doctor-authored New Patient Case wizard
--- always have primary_doctor_id set (see routes/intake.js POST /patients)
+-- always have primary_doctor_id set (see routes/intake.ts POST /patients)
 -- and default to is_permanent = false, so only those ever get delete
 -- capability from the Active Cases right-click menu. Foundational seed
--- patients (seed.js, scripts/seed-conflict-demo-patients.js) never set
+-- patients (seed.ts, scripts/seed-conflict-demo-patients.ts) never set
 -- primary_doctor_id, so the backfill below marks exactly those as
 -- permanent without needing to touch either seed script.
 --

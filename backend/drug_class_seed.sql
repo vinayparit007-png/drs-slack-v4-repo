@@ -1,14 +1,14 @@
--- Grounding data for the allergy-expansion LLM call (ai-service/src/expand-allergy.js).
+-- Grounding data for the allergy-expansion LLM call (ai-service/src/expand-allergy.ts).
 --
 -- Transcribed from the same curated, reviewed drug->family table already
--- used by the deterministic engine (ai-service/src/drug-rules.js
+-- used by the deterministic engine (ai-service/src/drug-rules.ts
 -- DRUG_ALLERGEN_FAMILIES), so there is one reviewed source of truth for
 -- which drugs belong to which family — not a second, inconsistent list.
 -- Each drug is seeded with its primary/most-specific family as drug_class.
 --
 -- The LLM is instructed to select ONLY from rows in this table; anything it
 -- proposes that isn't a real row here is dropped by the grounding filter in
--- expand-allergy.js before a doctor ever sees it.
+-- expand-allergy.ts before a doctor ever sees it.
 --
 -- Run with: psql $DATABASE_URL -f backend/drug_class_seed.sql
 -- (Run backend/migrations/005_add_patient_intake.sql first — it creates the
